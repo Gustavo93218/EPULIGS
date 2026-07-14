@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epullay Montessori - Pronósticos Deportivos Escolares</title>
+    <style>
+        :root {
+            --bg: #f5f0e8;
+            --card-bg: #fffef9;
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --accent: #ff8f00;
+            --accent-dark: #e65100;
+            --text: #3e2723;
+            --text-light: #5d4037;
+            --border: #c8b89a;
+            --danger: #c62828;
+            --success: #2e7d32;
+            --info: #1565c0;
+            --gold: #f9a825;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+            --transition: 0.25s ease;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(46, 125, 50, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 60%, rgba(255, 143, 0, 0.03) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.2' fill='%23c8b89a' opacity='0.25'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* HEADER ESCOLAR */
+        .school-header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 40%, #1b5e20 100%);
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            border-bottom: 3px solid var(--accent);
+        }
+        .school-header .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 4px 16px;
+        }
+        .school-header .shield {
+            width: 50px;
+            height: 58px;
+            background: #fff;
+            border-radius: 30% 30% 50% 50% / 35% 35% 65% 65%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--accent);
+            letter-spacing: -2px;
+        }
+        .school-header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .school-header .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* TARJETAS */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #e8dcc8;
+            padding-bottom: 10px;
+        }
+        .card h2 .icon {
+            font-size: 1.4rem;
+        }
+
+        /* BOTONES */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+            font-family: var(--font);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(46, 125, 50, 0.3);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 143, 0, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.78rem;
+        }
+        .btn-xs {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            border-radius: 15px;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* FORMULARIOS */
+        input,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 25px;
+            border: 2px solid var(--border);
+            font-size: 0.9rem;
+            font-family: var(--font);
+            background: #fefefb;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.08);
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* SALDO */
+        .balance-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #fff8e1, #fffef5);
+            border-radius: 30px;
+            border: 2px solid var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #5d4037;
+        }
+        .balance-display .coin {
+            font-size: 1.8rem;
+        }
+        .balance-amount {
+            font-size: 1.6rem;
+            color: var(--accent-dark);
+            font-weight: 900;
+        }
+
+        /* NAV */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 4px;
+            background: #ede4d3;
+            border-radius: 30px;
+        }
+        .nav-tab {
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: transparent;
+            color: var(--text-light);
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+        .nav-tab.active {
+            background: #fff;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+        }
+        .nav-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* PARTIDO CARD */
+        .match-card {
+            background: #fffef9;
+            border: 2px solid #e0d5c0;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .match-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .match-card .teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .match-card .vs {
+            font-weight: 900;
+            color: var(--accent);
+            font-size: 1.2rem;
+            background: #fff8e1;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .match-card .match-info {
+            font-size: 0.75rem;
+            color: #777;
+            margin-top: 4px;
+            text-align: center;
+        }
+        .match-card .odds-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .odd-btn {
+            flex: 1;
+            min-width: 70px;
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 2px solid #e0d5c0;
+            background: #fefefb;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .odd-btn:hover {
+            border-color: var(--accent);
+            background: #fff8e1;
+            transform: translateY(-2px);
+        }
+        .odd-btn .odd-value {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--accent-dark);
+        }
+        .odd-btn .odd-label {
+            font-size: 0.7rem;
+            color: #777;
+            display: block;
+        }
+        .odd-btn.selected {
+            border-color: var(--primary);
+            background: #e8f5e9;
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.12);
+        }
+        .bet-amount-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .bet-amount-row input {
+            width: 100px;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        /* TABLAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th,
+        td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #e8dcc8;
+        }
+        th {
+            background: #f5f0e8;
+            font-weight: 700;
+            color: var(--primary-dark);
+            position: sticky;
+            top: 0;
+        }
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-pendiente {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .status-ganado {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status-perdido {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal {
+            background: #fffef9;
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 550px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .modal h3 {
+            margin-bottom: 14px;
+            color: var(--primary-dark);
+        }
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+        }
+        .close-modal:hover {
+            color: var(--danger);
+            transform: scale(1.2);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .school-header h1 {
+                font-size: 1.2rem;
+            }
+            .school-header .shield {
+                width: 38px;
+                height: 44px;
+                font-size: 22px;
+            }
+            .nav-tab {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+            .match-card .teams {
+                font-size: 0.9rem;
+            }
+            .odds-grid {
+                flex-direction: column;
+            }
+            .odd-btn {
+                flex: none;
+            }
+            .balance-display {
+                font-size: 1rem;
+            }
+            .balance-amount {
+                font-size: 1.3rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mt-2 {
+            margin-top: 16px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .gap-1 {
+            gap: 8px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .admin-panel {
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+        }
+        .config-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .config-row select,
+        .config-row input {
+            width: auto;
+            flex: 1;
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER ESCOLAR -->
+    <header class="school-header">
+        <div class="logo-area">
+            <div class="shield">EM</div>
+            <div>
+                <h1>Colegio Epullay Montessori</h1>
+                <div class="subtitle">🏆 Pronósticos Deportivos Escolares 🏆</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="main-container" id="app">
+
+        <!-- PANTALLA DE LOGIN -->
+        <div id="login-screen" class="card" style="max-width:450px;margin:40px auto;text-align:center;">
+            <h2>🔐 Iniciar Sesión</h2>
+            <p style="color:#777;margin-bottom:16px;">Plataforma de pronósticos con monedas virtuales</p>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="login-user" placeholder="Tu nombre de usuario">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="login-pass" placeholder="Contraseña">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width:100%;justify-content:center;">Ingresar</button>
+            <p class="mt-1" style="font-size:0.75rem;color:#999;">¿Nuevo? <a href="#" onclick="registrar()" style="color:var(--primary);">Crear cuenta</a> | Admin: <strong>admin/admin</strong></p>
+        </div>
+
+        <!-- DASHBOARD (oculto hasta login) -->
+        <div id="dashboard-screen" class="hidden">
+
+            <!-- SALDO Y USUARIO -->
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <strong>👤 Bienvenido:</strong> <span id="display-username"></span>
+                    <span id="admin-badge" class="status-badge status-pendiente hidden" style="margin-left:8px;">ADMIN</span>
+                </div>
+                <div class="balance-display">
+                    <span class="coin">🪙</span>
+                    <span>Saldo:</span>
+                    <span class="balance-amount" id="display-balance">0</span>
+                    <span>monedas</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-accent btn-sm" onclick="abrirModal('recargar-modal')">💎 Recargar</button>
+                    <button class="btn btn-outline btn-sm" onclick="abrirModal('retirar-modal')">💸 Retirar</button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()">🚪 Salir</button>
+                </div>
+            </div>
+
+            <!-- NAVEGACION -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="tab-apuestas">⚽ Partidos</button>
+                <button class="nav-tab" data-tab="tab-mis-apuestas">📋 Mis Pronósticos</button>
+                <button class="nav-tab" data-tab="tab-historial">📜 Historial</button>
+                <button class="nav-tab admin-only hidden" data-tab="tab-admin">🔧 Admin Panel</button>
+            </div>
+
+            <!-- TAB: PARTIDOS DISPONIBLES -->
+            <div id="tab-apuestas" class="tab-content">
+                <div class="card">
+                    <h2><span class="icon">⚽</span> Partidos Disponibles para Pronosticar</h2>
+                    <div id="matches-container">
+                        <p style="color:#999;">Cargando partidos...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: MIS APUESTAS -->
+            <div id="tab-mis-apuestas" class="tab-content hidden">
+                <div class="card">
+                    <h2><span class="icon">📋</span> Mis Pronósticos Activos</h2>
+                    <div id="my-bets-container">
+                        <p style="color:#999;">No tienes pronósticos activos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: HISTORIAL -->
+            <div id="tab-historial" class="tab-content hidden">
+                <div class="card">
+                    <h2><span class="icon">📜</span> Historial de Resultados</h2>
+                    <div id="history-container">
+                        <p style="color:#999;">Cargando historial...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: ADMIN PANEL -->
+            <div id="tab-admin" class="tab-content hidden">
+                <div class="card admin-panel">
+                    <h2><span class="icon">🔧</span> Panel de Administración</h2>
+                    <p style="font-size:0.8rem;color:#777;">Configura partidos, cuotas y resultados.</p>
+                    <div id="admin-panel-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Recargar saldo -->
+    <div id="recargar-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="close-modal" onclick="cerrarModal('recargar-modal')">✕</button>
+            <h3>💎 Recargar Saldo</h3>
+            <p>Simula una recarga de monedas virtuales:</p>
+            <div class="form-group"><label>Cantidad</label><input type="number" id="recarga-monto" value="100" min="1"></div>
+            <button class="btn btn-accent" onclick="recargarSaldo()" style="width:100%;">Recargar</button>
+            <p style="font-size:0.7rem;color:#999;margin-top:8px;">*Simulación educativa - No se usa dinero real.</p>
+        </div>
+    </div>
+
+    <!-- Retirar saldo -->
+    <div id="retirar-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="close-modal" onclick="cerrarModal('retirar-modal')">✕</button>
+            <h3>💸 Retirar Saldo</h3>
+            <div class="form-group"><label>Cantidad a retirar</label><input type="number" id="retiro-monto" value="50" min="1"></div>
+            <button class="btn btn-danger" onclick="retirarSaldo()" style="width:100%;">Retirar</button>
+        </div>
+    </div>
+
+    <!-- Modal para apostar -->
+    <div id="apostar-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="close-modal" onclick="cerrarModal('apostar-modal')">✕</button>
+            <h3>🎯 Realizar Pronóstico</h3>
+            <div id="apostar-modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATOS Y ESTADO ====================
+        const DEFAULT_USERS = {
+            'admin': { password: 'admin', balance: 5000, isAdmin: true, bets: [], history: [] },
+            'alumno1': { password: '1234', balance: 200, isAdmin: false, bets: [], history: [] },
+            'alumno2': { password: '1234', balance: 150, isAdmin: false, bets: [], history: [] },
+        };
+
+        // Partidos por defecto
+        const DEFAULT_MATCHES = [
+            { id: 1, team1: 'Epullay FC', team2: 'Montessori United', date: '2026-07-20', time: '10:30', status: 'pending',
+                result: null, odds: { goles_local: 2.1, goles_visitante: 2.5, empate: 3.2, total_goles_over25: 1.9,
+                    total_goles_under25: 1.8, corners_over8: 2.0, corners_under8: 1.7, tiros_libres_over3: 2.4,
+                    tiros_libres_under3: 1.6, penalti_si: 4.5, penalti_no: 1.2, primer_gol_local: 2.3,
+                    primer_gol_visitante: 2.8 } },
+            { id: 2, team1: 'Los Halcones', team2: 'Dragones Rojos', date: '2026-07-21', time: '12:00', status: 'pending',
+                result: null, odds: { goles_local: 1.8, goles_visitante: 3.0, empate: 3.5, total_goles_over25: 2.1,
+                    total_goles_under25: 1.7, corners_over8: 1.9, corners_under8: 1.8, tiros_libres_over3: 2.2,
+                    tiros_libres_under3: 1.5, penalti_si: 3.8, penalti_no: 1.3, primer_gol_local: 2.0,
+                    primer_gol_visitante: 3.2 } },
+            { id: 3, team1: 'Tigres Blancos', team2: 'Águilas Doradas', date: '2026-07-22', time: '14:00', status: 'pending',
+                result: null, odds: { goles_local: 2.4, goles_visitante: 2.2, empate: 3.0, total_goles_over25: 2.0,
+                    total_goles_under25: 1.75, corners_over8: 2.1, corners_under8: 1.65, tiros_libres_over3: 2.5,
+                    tiros_libres_under3: 1.55, penalti_si: 4.0, penalti_no: 1.25, primer_gol_local: 2.6,
+                    primer_gol_visitante: 2.5 } },
+        ];
+
+        // Cargar datos de localStorage o inicializar
+        function loadData() {
+            let users = localStorage.getItem('epullay_users');
+            if (!users) {
+                localStorage.setItem('epullay_users', JSON.stringify(DEFAULT_USERS));
+                users = JSON.stringify(DEFAULT_USERS);
+            }
+            let matches = localStorage.getItem('epullay_matches');
+            if (!matches) {
+                localStorage.setItem('epullay_matches', JSON.stringify(DEFAULT_MATCHES));
+                matches = JSON.stringify(DEFAULT_MATCHES);
+            }
+            return {
+                users: JSON.parse(users),
+                matches: JSON.parse(matches),
+                currentUser: localStorage.getItem('epullay_current_user') || null,
+            };
+        }
+
+        function saveUsers(users) { localStorage.setItem('epullay_users', JSON.stringify(users)); }
+
+        function saveMatches(matches) { localStorage.setItem('epullay_matches', JSON.stringify(matches)); }
+
+        let state = loadData();
+        let currentTab = 'tab-apuestas';
+
+        // ==================== FUNCIONES DE LOGIN ====================
+        function login() {
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            if (!user || !pass) return alert('Completa todos los campos.');
+            state = loadData();
+            if (!state.users[user]) return alert('Usuario no encontrado.');
+            if (state.users[user].password !== pass) return alert('Contraseña incorrecta.');
+            state.currentUser = user;
+            localStorage.setItem('epullay_current_user', user);
+            mostrarDashboard();
+        }
+
+        function registrar() {
+            const user = prompt('Elige un nombre de usuario:');
+            if (!user) return;
+            if (state.users[user]) return alert('Ese usuario ya existe.');
+            const pass = prompt('Elige una contraseña:');
+            if (!pass) return;
+            state.users[user] = { password: pass, balance: 100, isAdmin: false, bets: [], history: [] };
+            saveUsers(state.users);
+            alert('¡Cuenta creada! Ahora inicia sesión.');
+            document.getElementById('login-user').value = user;
+            document.getElementById('login-pass').value = '';
+            document.getElementById('login-pass').focus();
+        }
+
+        function logout() {
+            localStorage.removeItem('epullay_current_user');
+            state.currentUser = null;
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        function mostrarDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            const userData = state.users[state.currentUser];
+            document.getElementById('display-username').textContent = state.currentUser;
+            document.getElementById('display-balance').textContent = Math.floor(userData.balance);
+            if (userData.isAdmin) {
+                document.getElementById('admin-badge').classList.remove('hidden');
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+            } else {
+                document.getElementById('admin-badge').classList.add('hidden');
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+            }
+            cambiarTab('tab-apuestas');
+            renderizarTodo();
+        }
+
+        // ==================== NAVEGACION ====================
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                cambiarTab(target);
+            });
+        });
+
+        function cambiarTab(target) {
+            currentTab = target;
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${target}"]`)?.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.add('hidden'));
+            const tc = document.getElementById(target);
+            if (tc) tc.classList.remove('hidden');
+            renderizarTodo();
+        }
+
+        // ==================== RENDERIZADO ====================
+        function renderizarTodo() {
+            if (!state.currentUser) return;
+            state = loadData();
+            const userData = state.users[state.currentUser];
+            document.getElementById('display-balance').textContent = Math.floor(userData.balance);
+            if (currentTab === 'tab-apuestas') renderizarPartidos();
+            if (currentTab === 'tab-mis-apuestas') renderizarMisApuestas();
+            if (currentTab === 'tab-historial') renderizarHistorial();
+            if (currentTab === 'tab-admin' && userData.isAdmin) renderizarAdminPanel();
+        }
+
+        function renderizarPartidos() {
+            const container = document.getElementById('matches-container');
+            const matches = state.matches.filter(m => m.status === 'pending');
+            if (matches.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No hay partidos disponibles para pronosticar.</p>';
+                return;
+            }
+            container.innerHTML = matches.map(m => {
+                const odds = m.odds;
+                const oddsHtml = Object.entries(odds).map(([key, val]) => {
+                    const label = formatearTipoApuesta(key);
+                    return `
+                    <div class="odd-btn" data-match="${m.id}" data-type="${key}" data-odd="${val}" onclick="seleccionarApuesta(this, ${m.id}, '${key}', ${val})">
+                      <span class="odd-label">${label}</span>
+                      <span class="odd-value">x${val}</span>
+                    </div>`;
+                }).join('');
+                return `
+                <div class="match-card" id="match-${m.id}">
+                  <div class="teams">
+                    <span>🏫 ${m.team1}</span>
+                    <span class="vs">VS</span>
+                    <span>🏫 ${m.team2}</span>
+                  </div>
+                  <div class="match-info">📅 ${m.date} | 🕐 ${m.time}</div>
+                  <div class="odds-grid">${oddsHtml}</div>
+                  <div class="bet-amount-row" id="bet-row-${m.id}" style="display:none;">
+                    <input type="number" id="bet-amount-${m.id}" placeholder="Monto" min="1" value="10">
+                    <button class="btn btn-accent btn-sm" onclick="realizarApuesta(${m.id})">✅ Apostar</button>
+                    <button class="btn btn-outline btn-sm" onclick="cancelarSeleccion(${m.id})">Cancelar</button>
+                  </div>
+                </div>`;
+            }).join('');
+        }
+
+        let seleccionActual = {}; // { matchId: { type, odd } }
+
+        function seleccionarApuesta(el, matchId, type, odd) {
+            // Desmarcar otros en el mismo partido
+            document.querySelectorAll(`[data-match="${matchId}"]`).forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            seleccionActual[matchId] = { type, odd };
+            document.getElementById(`bet-row-${matchId}`).style.display = 'flex';
+        }
+
+        function cancelarSeleccion(matchId) {
+            delete seleccionActual[matchId];
+            document.querySelectorAll(`[data-match="${matchId}"]`).forEach(b => b.classList.remove('selected'));
+            document.getElementById(`bet-row-${matchId}`).style.display = 'none';
+        }
+
+        function realizarApuesta(matchId) {
+            if (!seleccionActual[matchId]) return alert('Selecciona un tipo de pronóstico primero.');
+            const amountInput = document.getElementById(`bet-amount-${matchId}`);
+            const amount = parseInt(amountInput.value);
+            if (!amount || amount < 1) return alert('Ingresa un monto válido (mínimo 1 moneda).');
+            state = loadData();
+            const userData = state.users[state.currentUser];
+            if (userData.balance < amount) return alert('Saldo insuficiente. Recarga más monedas.');
+            const match = state.matches.find(m => m.id === matchId);
+            if (!match || match.status !== 'pending') return alert('Este partido ya no está disponible.');
+
+            userData.balance -= amount;
+            const apuesta = {
+                id: Date.now(),
+                matchId: matchId,
+                team1: match.team1,
+                team2: match.team2,
+                tipo: seleccionActual[matchId].type,
+                cuota: seleccionActual[matchId].odd,
+                monto: amount,
+                fecha: new Date().toISOString().split('T')[0],
+                estado: 'pendiente',
+            };
+            userData.bets.push(apuesta);
+            saveUsers(state.users);
+            delete seleccionActual[matchId];
+            document.getElementById(`bet-row-${matchId}`).style.display = 'none';
+            document.querySelectorAll(`[data-match="${matchId}"]`).forEach(b => b.classList.remove('selected'));
+            alert(`✅ ¡Pronóstico realizado!\nApostaste ${amount} monedas a "${formatearTipoApuesta(apuesta.tipo)}" con cuota x${apuesta.cuota}.`);
+            renderizarTodo();
+        }
+
+        function renderizarMisApuestas() {
+            const container = document.getElementById('my-bets-container');
+            const userData = state.users[state.currentUser];
+            const activas = userData.bets.filter(b => b.estado === 'pendiente');
+            if (activas.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No tienes pronósticos activos.</p>';
+                return;
+            }
+            container.innerHTML = `
+            <table>
+              <thead><tr><th>Partido</th><th>Pronóstico</th><th>Cuota</th><th>Monto</th><th>Fecha</th></tr></thead>
+              <tbody>
+                ${activas.map(b => `
+                  <tr>
+                    <td>${b.team1} vs ${b.team2}</td>
+                    <td>${formatearTipoApuesta(b.tipo)}</td>
+                    <td>x${b.cuota}</td>
+                    <td>🪙 ${b.monto}</td>
+                    <td>${b.fecha}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+        }
+
+        function renderizarHistorial() {
+            const container = document.getElementById('history-container');
+            const userData = state.users[state.currentUser];
+            const historial = userData.history || [];
+            const todas = [...historial, ...userData.bets.filter(b => b.estado !== 'pendiente')];
+            todas.sort((a, b) => b.id - a.id);
+            if (todas.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No hay historial aún.</p>';
+                return;
+            }
+            container.innerHTML = `
+            <table>
+              <thead><tr><th>Partido</th><th>Pronóstico</th><th>Cuota</th><th>Monto</th><th>Resultado</th><th>Fecha</th></tr></thead>
+              <tbody>
+                ${todas.map(b => `
+                  <tr>
+                    <td>${b.team1} vs ${b.team2}</td>
+                    <td>${formatearTipoApuesta(b.tipo)}</td>
+                    <td>x${b.cuota}</td>
+                    <td>🪙 ${b.monto}</td>
+                    <td><span class="status-badge ${b.estado === 'ganado' ? 'status-ganado' : b.estado === 'perdido' ? 'status-perdido' : 'status-pendiente'}">${b.estado}</span></td>
+                    <td>${b.fecha}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+        }
+
+        function renderizarAdminPanel() {
+            const container = document.getElementById('admin-panel-content');
+            const matches = state.matches;
+            container.innerHTML = `
+            <h3>Gestionar Partidos</h3>
+            <div id="admin-matches-list">
+              ${matches.map(m => `
+                <div class="match-card" style="margin-bottom:10px;">
+                  <strong>${m.team1} vs ${m.team2}</strong> | ${m.date} ${m.time} | Estado: <span class="status-badge status-${m.status === 'pending' ? 'pendiente' : m.status === 'finished' ? 'ganado' : 'perdido'}">${m.status}</span>
+                  <div class="config-row mt-1">
+                    <select id="result-${m.id}" ${m.status === 'finished' ? 'disabled' : ''}>
+                      <option value="">-- Resultado --</option>
+                      <option value="goles_local">Gana Local</option>
+                      <option value="goles_visitante">Gana Visitante</option>
+                      <option value="empate">Empate</option>
+                      <option value="total_goles_over25">+2.5 goles</option>
+                      <option value="total_goles_under25">-2.5 goles</option>
+                      <option value="corners_over8">+8 corners</option>
+                      <option value="corners_under8">-8 corners</option>
+                      <option value="tiros_libres_over3">+3 tiros libres</option>
+                      <option value="tiros_libres_under3">-3 tiros libres</option>
+                      <option value="penalti_si">Hubo penalti</option>
+                      <option value="penalti_no">No hubo penalti</option>
+                      <option value="primer_gol_local">Primer gol Local</option>
+                      <option value="primer_gol_visitante">Primer gol Visitante</option>
+                    </select>
+                    <button class="btn btn-primary btn-xs" onclick="setResultado(${m.id})" ${m.status === 'finished' ? 'disabled' : ''}>💾 Guardar Resultado</button>
+                    ${m.status === 'finished' ? '<button class="btn btn-outline btn-xs" onclick="reabrirPartido(' + m.id + ')">🔄 Reabrir</button>' : ''}
+                    <button class="btn btn-danger btn-xs" onclick="eliminarPartido(${m.id})">🗑️</button>
+                  </div>
+                  <details class="mt-1"><summary>✏️ Editar Cuotas</summary>
+                    <div class="config-row flex-wrap gap-1">
+                      ${Object.entries(m.odds).map(([k,v]) => `
+                        <label style="font-size:0.7rem;">${formatearTipoApuesta(k)}: <input type="number" step="0.1" value="${v}" style="width:60px;" id="odd-${m.id}-${k}"></label>
+                      `).join('')}
+                      <button class="btn btn-outline btn-xs" onclick="actualizarCuotas(${m.id})">Actualizar Cuotas</button>
+                    </div>
+                  </details>
+                </div>
+              `).join('')}
+            </div>
+            <h3 class="mt-2">➕ Agregar Nuevo Partido</h3>
+            <div class="config-row flex-wrap gap-1">
+              <input type="text" id="new-team1" placeholder="Equipo Local">
+              <input type="text" id="new-team2" placeholder="Equipo Visitante">
+              <input type="date" id="new-date" value="2026-07-25">
+              <input type="time" id="new-time" value="10:00">
+              <button class="btn btn-accent btn-sm" onclick="agregarPartido()">Agregar Partido</button>
+            </div>
+            <p style="font-size:0.7rem;color:#999;margin-top:8px;">Las cuotas por defecto serán generadas automáticamente.</p>
+          `;
+        }
+
+        // ==================== ADMIN FUNCIONES ====================
+        function setResultado(matchId) {
+            const select = document.getElementById(`result-${matchId}`);
+            const resultado = select.value;
+            if (!resultado) return alert('Selecciona un resultado.');
+            state = loadData();
+            const match = state.matches.find(m => m.id === matchId);
+            if (!match) return;
+            match.result = resultado;
+            match.status = 'finished';
+            // Resolver apuestas de todos los usuarios
+            Object.keys(state.users).forEach(username => {
+                const user = state.users[username];
+                user.bets.forEach(bet => {
+                    if (bet.matchId === matchId && bet.estado === 'pendiente') {
+                        if (bet.tipo === resultado) {
+                            bet.estado = 'ganado';
+                            user.balance += Math.floor(bet.monto * bet.cuota);
+                        } else {
+                            bet.estado = 'perdido';
+                        }
+                        // Mover a historial
+                        if (!user.history) user.history = [];
+                        user.history.push({ ...bet });
+                    }
+                });
+                // Limpiar bets pendientes ya resueltas
+                user.bets = user.bets.filter(b => !(b.matchId === matchId && b.estado !== 'pendiente'));
+            });
+            saveMatches(state.matches);
+            saveUsers(state.users);
+            alert('✅ Resultado guardado y apuestas resueltas.');
+            renderizarTodo();
+        }
+
+        function reabrirPartido(matchId) {
+            state = loadData();
+            const match = state.matches.find(m => m.id === matchId);
+            if (!match) return;
+            match.status = 'pending';
+            match.result = null;
+            saveMatches(state.matches);
+            alert('Partido reabierto.');
+            renderizarTodo();
+        }
+
+        function eliminarPartido(matchId) {
+            if (!confirm('¿Eliminar este partido? Las apuestas pendientes quedarán huérfanas.')) return;
+            state = loadData();
+            state.matches = state.matches.filter(m => m.id !== matchId);
+            saveMatches(state.matches);
+            renderizarTodo();
+        }
+
+        function actualizarCuotas(matchId) {
+            state = loadData();
+            const match = state.matches.find(m => m.id === matchId);
+            if (!match) return;
+            Object.keys(match.odds).forEach(key => {
+                const input = document.getElementById(`odd-${matchId}-${key}`);
+                if (input && input.value) match.odds[key] = parseFloat(input.value);
+            });
+            saveMatches(state.matches);
+            alert('Cuotas actualizadas.');
+            renderizarTodo();
+        }
+
+        function agregarPartido() {
+            const team1 = document.getElementById('new-team1').value.trim();
+            const team2 = document.getElementById('new-team2').value.trim();
+            const date = document.getElementById('new-date').value;
+            const time = document.getElementById('new-time').value;
+            if (!team1 || !team2 || !date || !time) return alert('Completa todos los campos.');
+            state = loadData();
+            const newId = Math.max(0, ...state.matches.map(m => m.id)) + 1;
+            const newMatch = {
+                id: newId,
+                team1,
+                team2,
+                date,
+                time,
+                status: 'pending',
+                result: null,
+                odds: {
+                    goles_local: (1.5 + Math.random() * 1.5).toFixed(1),
+                    goles_visitante: (1.5 + Math.random() * 2).toFixed(1),
+                    empate: (2.5 + Math.random() * 1.5).toFixed(1),
+                    total_goles_over25: (1.7 + Math.random() * 1).toFixed(1),
+                    total_goles_under25: (1.6 + Math.random() * 0.8).toFixed(1),
+                    corners_over8: (1.8 + Math.random() * 0.8).toFixed(1),
+                    corners_under8: (1.6 + Math.random() * 0.7).toFixed(1),
+                    tiros_libres_over3: (2.0 + Math.random() * 1).toFixed(1),
+                    tiros_libres_under3: (1.4 + Math.random() * 0.6).toFixed(1),
+                    penalti_si: (3.5 + Math.random() * 2).toFixed(1),
+                    penalti_no: (1.1 + Math.random() * 0.4).toFixed(1),
+                    primer_gol_local: (1.8 + Math.random() * 1.2).toFixed(1),
+                    primer_gol_visitante: (2.0 + Math.random() * 1.5).toFixed(1),
+                }
+            };
+            // Convertir odds a números
+            Object.keys(newMatch.odds).forEach(k => newMatch.odds[k] = parseFloat(newMatch.odds[k]));
+            state.matches.push(newMatch);
+            saveMatches(state.matches);
+            document.getElementById('new-team1').value = '';
+            document.getElementById('new-team2').value = '';
+            alert('Partido agregado.');
+            renderizarTodo();
+        }
+
+        // ==================== RECARGAR / RETIRAR ====================
+        function recargarSaldo() {
+            const monto = parseInt(document.getElementById('recarga-monto').value);
+            if (!monto || monto < 1) return alert('Monto inválido.');
+            state = loadData();
+            state.users[state.currentUser].balance += monto;
+            saveUsers(state.users);
+            cerrarModal('recargar-modal');
+            renderizarTodo();
+            alert(`✅ Recargaste ${monto} monedas.`);
+        }
+
+        function retirarSaldo() {
+            const monto = parseInt(document.getElementById('retiro-monto').value);
+            if (!monto || monto < 1) return alert('Monto inválido.');
+            state = loadData();
+            if (state.users[state.currentUser].balance < monto) return alert('Saldo insuficiente.');
+            state.users[state.currentUser].balance -= monto;
+            saveUsers(state.users);
+            cerrarModal('retirar-modal');
+            renderizarTodo();
+            alert(`✅ Retiraste ${monto} monedas.`);
+        }
+
+        // ==================== MODALES ====================
+        function abrirModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        // Cerrar modal al hacer clic fuera
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) this.classList.add('hidden');
+            });
+        });
+
+        // ==================== UTILIDADES ====================
+        function formatearTipoApuesta(tipo) {
+            const map = {
+                'goles_local': 'Gana Local',
+                'goles_visitante': 'Gana Visitante',
+                'empate': 'Empate',
+                'total_goles_over25': '+2.5 Goles',
+                'total_goles_under25': '-2.5 Goles',
+                'corners_over8': '+8 Córners',
+                'corners_under8': '-8 Córners',
+                'tiros_libres_over3': '+3 Tiros Libres',
+                'tiros_libres_under3': '-3 Tiros Libres',
+                'penalti_si': 'Sí Penalti',
+                'penalti_no': 'No Penalti',
+                'primer_gol_local': '1er Gol Local',
+                'primer_gol_visitante': '1er Gol Visitante',
+            };
+            return map[tipo] || tipo;
+        }
+
+        // ==================== INICIALIZACION ====================
+        function init() {
+            state = loadData();
+            if (state.currentUser && state.users[state.currentUser]) {
+                mostrarDashboard();
+            } else {
+                document.getElementById('login-screen').classList.remove('hidden');
+                document.getElementById('dashboard-screen').classList.add('hidden');
+            }
+            // Escuchar tecla Enter en login
+            document.getElementById('login-pass').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') login();
+            });
+        }
+
+        // Actualizar estado cada 30 segundos para reflejar cambios de otros usuarios (simulación)
+        setInterval(() => {
+            if (state.currentUser) {
+                state = loadData();
+                if (state.currentUser && state.users[state.currentUser]) {
+                    document.getElementById('display-balance').textContent = Math.floor(state.users[
+                        state.currentUser].balance);
+                }
+            }
+        }, 30000);
+
+        init();
+        console.log('🏫 Colegio Epullay Montessori - Plataforma de Pronósticos Deportivos Escolares');
+        console.log('👤 Usuarios de prueba: admin/admin, alumno1/1234, alumno2/1234');
+        console.log('🪙 Monedas virtuales - Sin valor real - Uso educativo');
+    </script>
+</body>
+</html>
